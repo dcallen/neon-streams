@@ -110,3 +110,6 @@ nmds
 saveRDS(comm, "data/processed/macroinvertebrate_community.rds")
 saveRDS(wide[, c("siteID", "bout")], "data/processed/macroinvertebrate_labels.rds")
 saveRDS(nmds, "data/processed/macroinvertebrate_nmds.rds") 
+
+setwd("/Users/dca5269/Desktop/neon-streams")
+list.files()
