@@ -127,3 +127,4 @@ round(scores(nmds, display = "sites"), 1)
 
 saveRDS(comm, "data/processed/fish_community.rds")
 saveRDS(wide[, c("siteID", "bout")], "data/processed/fish_labels.rds")
+
