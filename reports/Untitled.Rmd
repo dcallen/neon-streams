@@ -1,0 +1,45 @@
+---
+title: "Do streams with different habitat have different communities?"
+author: "Dan Allen"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+library(tidyverse)
+inv_nmds <- readRDS("../data/processed/macroinvertebrate_nmds.rds")
+mic_nmds <- readRDS("../data/processed/microbe_nmds.rds")
+results <- read.csv("../output/tables/envfit-results.csv")
+```
+
+## Question
+
+Do streams with different habitat have different communities? We use data from six NEON stream sites (HOPB, LECO, LEWI, MAYF, POSE, and WALK), sampled in spring, summer, and fall of 2024.
+
+## Methods
+
+We used three kinds of data from NEON: macroinvertebrates, benthic microbes, and fish. For each, we made a community matrix with one row for each site visit. Macroinvertebrates were counted at the lowest practical taxonomic unit and converted to density per square meter. Microbes were 16S bacteria and archaea, summarized as relative abundance at the genus level, and averaged over the samples in each site visit. We ordinated each matrix with non-metric multidimensional scaling (NMDS) on Bray-Curtis dissimilarities.
+
+For habitat, we used three sensor measurements: water temperature, discharge, and photosynthetically active radiation (PAR). We averaged each over the 30 days before the site visit. We fitted the habitat variables to the ordinations with `envfit()`, using 999 permutations.
+
+## Results
+
+The macroinvertebrate ordination had a stress of `r round(inv_nmds$stress, 2)`, and the microbe ordination had a stress of `r round(mic_nmds$stress, 2)`. The fish data could not be ordinated, because the communities at the sites shared too few species.
+
+```{r inv-fig, out.width = "80%", fig.cap = "NMDS of macroinvertebrate communities, with habitat variables fitted as arrows."}
+knitr::include_graphics("../output/figures/macroinvertebrate-envfit.png")
+```
+
+```{r mic-fig, out.width = "80%", fig.cap = "NMDS of microbe communities, with habitat variables fitted as arrows."}
+knitr::include_graphics("../output/figures/microbe-envfit.png")
+```
+
+```{r table}
+knitr::kable(results, col.names = c("Community", "Variable", "R squared", "P"),
+             caption = "How well each habitat variable fits each ordination.")
+```
+
+## Discussion
+
+None of the three habitat variables fitted the macroinvertebrate ordination significantly. For the microbes, discharge was the closest, with an R squared of 0.35 and a P value of 0.053, which is not below 0.05. The sensor variables change a lot from season to season within a site, while the communities differ more among sites, so these variables do not line up with the main differences in the ordinations. Habitat that differs among sites, such as the substrate or the riparian cover, may do better, and the NEON data include them. With only 17 or 18 site visits, and visits to the same site that are not independent, we should not read much into small differences in P values.
