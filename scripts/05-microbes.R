@@ -128,3 +128,16 @@ stressplot(nmds)
 
 scores_df <- as.data.frame(scores(nmds, display = "sites")) %>%
   mutate(site = wide$siteID, bout = wide$bout)
+
+p_mic <- ggplot(scores_df, aes(x = NMDS1, y = NMDS2, color = site, shape = bout)) +
+  geom_point(size = 3) +
+  coord_equal() +
+  theme_bw()
+
+p_mic
+
+saveRDS(comm, "data/processed/microbe_community.rds")
+saveRDS(wide[, c("siteID", "bout")], "data/processed/microbe_labels.rds")
+saveRDS(nmds, "data/processed/microbe_nmds.rds")
+
+ggsave("output/figures/microbe-nmds.png", p_mic, width = 6, height = 5, dpi = 300)
